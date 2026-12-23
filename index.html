@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Muhammet Emin Kaplan | Bilgisayar Mühendisliği Öğrencisi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b1120;
+      --bg-card: #111a2e;
+      --bg-card-hover: #16223b;
+      --bg-nav: rgba(11, 17, 32, 0.85);
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.14);
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --accent-warm: #f59e0b;
+      --accent-warm-soft: rgba(245, 158, 11, 0.12);
+      --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    }
+
+    [data-theme="light"] {
+      --bg: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f1f5f9;
+      --bg-nav: rgba(248, 250, 252, 0.88);
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: rgba(15, 23, 42, 0.1);
+      --accent: #0284c7;
+      --accent-soft: rgba(2, 132, 199, 0.1);
+      --accent-warm: #d97706;
+      --accent-warm-soft: rgba(217, 119, 6, 0.1);
+      --shadow: 0 10px 25px -10px rgba(15, 23, 42, 0.12);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background-color: var(--bg-nav);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      transition: background-color 0.3s ease, border-color 0.3s ease;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: 0.04em;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background-color: var(--bg-card);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--accent);
+      background-color: var(--bg-card-hover);
+      transform: translateY(-1px);
+    }
+
+    .hamburger {
+      display: none;
+    }
+
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      background-color: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 1.25rem 1.25rem;
+      gap: 0.75rem;
+    }
+
+    .mobile-menu.open {
+      display: flex;
+    }
+
+    .mobile-menu a {
+      padding: 0.65rem 0.75rem;
+      border-radius: 8px;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .mobile-menu a:hover {
+      background-color: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 7rem 0 4rem;
+      position: relative;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 15%;
+      right: 5%;
+      width: 340px;
+      height: 340px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.14) 0%, rgba(56, 189, 248, 0) 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      bottom: 10%;
+      left: 2%;
+      width: 280px;
+      height: 280px;
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.1) 0%, rgba(245, 158, 11, 0) 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 720px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      border: 1px solid rgba(56, 189, 248, 0.22);
+    }
+
+    .hero-badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--accent-warm);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.25rem, 6vw, 4rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      margin-bottom: 0.75rem;
+    }
+
+    .typing-wrapper {
+      font-size: clamp(1.2rem, 3vw, 1.7rem);
+      font-weight: 600;
+      color: var(--accent);
+      min-height: 2.4rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 2.5px;
+      height: 1.3em;
+      background-color: var(--accent-warm);
+      margin-left: 4px;
+      animation: blink 0.85s infinite;
+    }
+
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin-bottom: 2.25rem;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.5rem;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      border: 1px solid transparent;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #0b1120;
+      box-shadow: 0 8px 20px -6px rgba(56, 189, 248, 0.45);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-card);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      background-color: var(--bg-card-hover);
+    }
+
+    section {
+      padding: 5rem 0;
+    }
+
+    .section-header {
+      margin-bottom: 2.5rem;
+    }
+
+    .section-label {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-warm);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.65rem, 3.5vw, 2.25rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .about-text p {
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .about-text p:last-child {
+      margin-bottom: 0;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    .stat-card {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.15rem 1.25rem;
+    }
+
+    .stat-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .stat-icon.warm {
+      background-color: var(--accent-warm-soft);
+      color: var(--accent-warm);
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .stat-value {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .edu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    .edu-card h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .edu-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: var(--accent);
+    }
+
+    .edu-dot.warm {
+      background-color: var(--accent-warm);
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.38rem 0.75rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.16);
+    }
+
+    .tag.warm {
+      background-color: var(--accent-warm-soft);
+      color: var(--accent-warm);
+      border-color: rgba(245, 158, 11, 0.2);
+    }
+
+    .tag.neutral {
+      background-color: rgba(148, 163, 184, 0.1);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .filter-btn {
+      padding: 0.5rem 1.1rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background-color: var(--bg-card);
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .filter-btn.active {
+      background-color: var(--accent);
+      color: #0b1120;
+      border-color: var(--accent);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .project-card.hidden {
+      display: none;
+    }
+
+    .project-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .project-category {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.28rem 0.65rem;
+      border-radius: 999px;
+      background-color: var(--accent-warm-soft);
+      color: var(--accent-warm);
+    }
+
+    .project-card h3 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      line-height: 1.35;
+      margin-bottom: 0.6rem;
+    }
+
+    .project-card p {
+      font-size: 0.93rem;
+      color: var(--text-muted);
+    }
+
+    .project-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .project-meta span {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      background-color: rgba(148, 163, 184, 0.08);
+      padding: 0.25rem 0.55rem;
+      border-radius: 6px;
+    }
+
+    .interests-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+    }
+
+    .interest-card {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+
+    .interest-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .interest-icon.warm {
+      background-color: var(--accent-warm-soft);
+      color: var(--accent-warm);
+    }
+
+    .interest-card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+
+    .interest-card p {
+      font-size: 0.93rem;
+      color: var(--text-muted);
+    }
+
+    .contact-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 2.75rem 1.5rem;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .contact-card p {
+      color: var(--text-muted);
+      max-width: 480px;
+      margin-bottom: 1.75rem;
+    }
+
+    .email-box {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      padding: 0.85rem 1.25rem;
+      border-radius: 14px;
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      margin-bottom: 1.5rem;
+      width: 100%;
+      max-width: 460px;
+    }
+
+    .email-text {
+      font-weight: 600;
+      font-size: 0.98rem;
+      color: var(--accent);
+      word-break: break-all;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.85rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 0;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background-color: var(--bg-card);
+      color: var(--text);
+      border: 1px solid var(--accent);
+      padding: 0.75rem 1.35rem;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+      z-index: 200;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 900px) {
+      .about-grid,
+      .edu-grid,
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .interests-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hamburger {
+        display: inline-flex;
+      }
+
+      section {
+        padding: 3.75rem 0;
+      }
+
+      .hero {
+        padding-top: 6rem;
+        min-height: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-inner">
+      <a href="#top" class="logo">MEK<span>.</span></a>
+      <ul class="nav-links">
+        <li><a href="#hakkimda">Hakkımda</a></li>
+        <li><a href="#egitim">Eğitim</a></li>
+        <li><a href="#projeler">Projeler</a></li>
+        <li><a href="#ilgi-alanlari">İlgi Alanları</a></li>
+        <li><a href="#iletisim">İletişim</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Temayı değiştir">
+          <svg id="iconSun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg id="iconMoon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <button id="menuToggle" class="icon-btn hamburger" type="button" aria-label="Menüyü aç">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <nav id="mobileMenu" class="mobile-menu" aria-label="Mobil menü">
+      <a href="#hakkimda">Hakkımda</a>
+      <a href="#egitim">Eğitim</a>
+      <a href="#projeler">Projeler</a>
+      <a href="#ilgi-alanlari">İlgi Alanları</a>
+      <a href="#iletisim">İletişim</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <span class="hero-badge-dot"></span>
+            Kişisel Portföy
+          </div>
+          <h1>Muhammet Emin Kaplan</h1>
+          <div class="typing-wrapper">
+            <span id="typingText"></span><span class="cursor"></span>
+          </div>
+          <p>
+            Bilecik Şeyh Edebali Üniversitesi 2. sınıf Bilgisayar Mühendisliği öğrencisiyim. Yazılım, gömülü sistemler ve donanım optimizasyonu üzerine çalışıyorum.
+          </p>
+          <div class="hero-buttons">
+            <a href="#projeler" class="btn btn-primary">Projelerimi Gör</a>
+            <a href="#iletisim" class="btn btn-secondary">İletişime Geç</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="hakkimda" class="reveal">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">Profil</span>
+          <h2 class="section-title">Hakkımda</h2>
+        </div>
+        <div class="about-grid">
+          <div class="card about-text">
+            <p>
+              Bilgisayar mühendisliği eğitimim boyunca teorik temelleri pratik projelerle birleştirmeye odaklanıyorum. Mikrodenetleyicilerle gerçek zamanlı veri toplama, Python tabanlı sunucu uygulamaları geliştirme ve nesne yönelimli programlama prensipleri başlıca çalışma alanlarım arasında yer alıyor.
+            </p>
+            <p>
+              Bunun yanı sıra bilgisayar donanımlarının termal verimliliği, fan profili yönetimi ve sistem gecikmesini azaltmaya yönelik optimizasyon çalışmalarıyla ilgileniyorum. Bursa ve Bilecik arasında sürdürdüğüm akademik ve günlük hayatımda sade, işlevsel ve sürdürülebilir çözümler üretmeyi hedefliyorum.
+            </p>
+          </div>
+          <div class="stats-grid">
+            <div class="card stat-card">
+              <div class="stat-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                  <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                </svg>
+              </div>
+              <div>
+                <div class="stat-label">Üniversite</div>
+                <div class="stat-value">Bilecik Şeyh Edebali Üni.</div>
+              </div>
+            </div>
+            <div class="card stat-card">
+              <div class="stat-icon warm">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                  <line x1="16" y1="2" x2="16" y2="6"></line>
+                  <line x1="8" y1="2" x2="8" y2="6"></line>
+                  <line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+              </div>
+              <div>
+                <div class="stat-label">Eğitim Düzeyi</div>
+                <div class="stat-value">2. Sınıf</div>
+              </div>
+            </div>
+            <div class="card stat-card">
+              <div class="stat-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+              </div>
+              <div>
+                <div class="stat-label">Konum</div>
+                <div class="stat-value">Bursa / Bilecik</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="egitim" class="reveal">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">Akademik & Teknik</span>
+          <h2 class="section-title">Eğitim ve Yetkinlikler</h2>
+        </div>
+        <div class="edu-grid">
+          <div class="card edu-card">
+            <h3><span class="edu-dot"></span>1. Sınıf Tamamlanan Dersler</h3>
+            <div class="tag-list">
+              <span class="tag neutral">C</span>
+              <span class="tag neutral">Kalkülüs</span>
+              <span class="tag neutral">Fizik</span>
+              <span class="tag neutral">Lineer Cebir</span>
+              <span class="tag neutral">Ayrık Matematik</span>
+            </div>
+          </div>
+          <div class="card edu-card">
+            <h3><span class="edu-dot warm"></span>2. Sınıf Güncel Dersler</h3>
+            <div class="tag-list">
+              <span class="tag warm">Java OOP</span>
+              <span class="tag warm">Dijital Mantık Tasarımı</span>
+              <span class="tag warm">Devre Teorisi</span>
+              <span class="tag warm">Olasılık ve İstatistik</span>
+            </div>
+          </div>
+          <div class="card edu-card">
+            <h3><span class="edu-dot"></span>Araç ve Teknolojiler</h3>
+            <div class="tag-list">
+              <span class="tag">HTML</span>
+              <span class="tag">CSS</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">Python Flask</span>
+              <span class="tag">ESP-WROOM-32</span>
+              <span class="tag">Git</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projeler" class="reveal">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">Çalışmalarım</span>
+          <h2 class="section-title">Projeler</h2>
+        </div>
+        <div class="filter-bar" role="group" aria-label="Proje filtreleri">
+          <button class="filter-btn active" type="button" data-filter="all">Tümü</button>
+          <button class="filter-btn" type="button" data-filter="IoT">IoT</button>
+          <button class="filter-btn" type="button" data-filter="Yazılım">Yazılım</button>
+          <button class="filter-btn" type="button" data-filter="Web">Web</button>
+        </div>
+        <div class="projects-grid">
+          <article class="card project-card" data-category="IoT">
+            <div>
+              <div class="project-top">
+                <span class="project-category">IoT</span>
+              </div>
+              <h3>IoT Sıcaklık ve Elektrik Kesintisi İzleme Sistemi</h3>
+              <p>
+                ESP-WROOM-32, 4.7 kΩ direnç ve Python Flask sunucu (izleyici_sunucu.py) kullanılarak geliştirilen; ntfy anlık bildirim ve çoklu e-posta uyarı sistemiyle desteklenen uzaktan izleme projesi.
+              </p>
+            </div>
+            <div class="project-meta">
+              <span>ESP-WROOM-32</span>
+              <span>4.7 kΩ</span>
+              <span>Flask</span>
+              <span>ntfy</span>
+            </div>
+          </article>
+
+          <article class="card project-card" data-category="Yazılım">
+            <div>
+              <div class="project-top">
+                <span class="project-category">Yazılım</span>
+              </div>
+              <h3>Nesne Yönelimli Java Uygulamaları</h3>
+              <p>
+                Kalıtım, kapsülleme ve sınıf hiyerarşisi temelli uygulama çalışmalarıyla temiz ve sürdürülebilir yazılım mimarisi pratikleri.
+              </p>
+            </div>
+            <div class="project-meta">
+              <span>Java</span>
+              <span>OOP</span>
+              <span>Kalıtım</span>
+              <span>Kapsülleme</span>
+            </div>
+          </article>
+
+          <article class="card project-card" data-category="Web">
+            <div>
+              <div class="project-top">
+                <span class="project-category">Web</span>
+              </div>
+              <h3>Kişisel Web Sitesi</h3>
+              <p>
+                Bağımsız HTML, CSS ve JavaScript ile sıfırdan geliştirilen, özel domain bağlanabilen, koyu/açık tema destekli ve tam responsive portföy sitesi.
+              </p>
+            </div>
+            <div class="project-meta">
+              <span>HTML</span>
+              <span>CSS</span>
+              <span>JavaScript</span>
+              <span>Responsive</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="ilgi-alanlari" class="reveal">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">Kişisel</span>
+          <h2 class="section-title">İlgi Alanları</h2>
+        </div>
+        <div class="interests-grid">
+          <div class="card interest-card">
+            <div class="interest-icon warm">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polygon points="12 7 15 10 14 14 10 14 9 10 12 7"></polygon>
+              </svg>
+            </div>
+            <div>
+              <h3>Futbol & Halısaha</h3>
+              <p>Fenerbahçe SK taraftarlığı, 7'ye 7 maç organizasyonları ve Oktayılmazspor içerik tasarımları.</p>
+            </div>
+          </div>
+
+          <div class="card interest-card">
+            <div class="interest-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+                <rect x="9" y="9" width="6" height="6"></rect>
+                <line x1="9" y1="1" x2="9" y2="4"></line>
+                <line x1="15" y1="1" x2="15" y2="4"></line>
+                <line x1="9" y1="20" x2="9" y2="23"></line>
+                <line x1="15" y1="20" x2="15" y2="23"></line>
+                <line x1="20" y1="9" x2="23" y2="9"></line>
+                <line x1="20" y1="14" x2="23" y2="14"></line>
+                <line x1="1" y1="9" x2="4" y2="9"></line>
+                <line x1="1" y1="14" x2="4" y2="14"></line>
+              </svg>
+            </div>
+            <div>
+              <h3>Donanım & Performans</h3>
+              <p>Laptop fan/termal profil yönetimi ve sistem gecikme optimizasyonları.</p>
+            </div>
+          </div>
+
+          <div class="card interest-card">
+            <div class="interest-icon warm">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="6" y1="12" x2="10" y2="12"></line>
+                <line x1="8" y1="10" x2="8" y2="14"></line>
+                <line x1="15" y1="13" x2="15.01" y2="13"></line>
+                <line x1="18" y1="11" x2="18.01" y2="11"></line>
+                <rect x="2" y="6" width="20" height="12" rx="6"></rect>
+              </svg>
+            </div>
+            <div>
+              <h3>Oyun & Simülasyon</h3>
+              <p>Counter-Strike 2, Valorant, League of Legends, eFootball 27, Assetto Corsa, BeamNG.drive.</p>
+            </div>
+          </div>
+
+          <div class="card interest-card">
+            <div class="interest-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 18V5l12-2v13"></path>
+                <circle cx="6" cy="18" r="3"></circle>
+                <circle cx="18" cy="16" r="3"></circle>
+              </svg>
+            </div>
+            <div>
+              <h3>Müzik</h3>
+              <p>Türk halk müziği ve Neşet Ertaş eserleri.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="iletisim" class="reveal">
+      <div class="container">
+        <div class="card contact-card">
+          <span class="section-label">Bağlantı</span>
+          <h2 class="section-title" style="margin-bottom: 0.75rem;">İletişim</h2>
+          <p>Projeler, iş birlikleri veya herhangi bir konuda doğrudan e-posta üzerinden ulaşabilirsiniz.</p>
+          <div class="email-box">
+            <span id="emailAddress" class="email-text">muhammetkaplan718@gmail.com</span>
+          </div>
+          <div class="contact-actions">
+            <button id="copyEmailBtn" class="btn btn-secondary" type="button">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              E-postayı Kopyala
+            </button>
+            <a href="mailto:muhammetkaplan718@gmail.com" class="btn btn-primary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+              E-posta Gönder
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 Muhammet Emin Kaplan
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">E-posta adresi kopyalandı</div>
+
+  <script>
+    (function () {
+      const htmlEl = document.documentElement;
+      const themeToggle = document.getElementById('themeToggle');
+      const iconSun = document.getElementById('iconSun');
+      const iconMoon = document.getElementById('iconMoon');
+
+      function applyTheme(theme) {
+        htmlEl.setAttribute('data-theme', theme);
+        if (theme === 'light') {
+          iconSun.style.display = 'block';
+          iconMoon.style.display = 'none';
+        } else {
+          iconSun.style.display = 'none';
+          iconMoon.style.display = 'block';
+        }
+      }
+
+      const savedTheme = localStorage.getItem('mek-theme') || 'dark';
+      applyTheme(savedTheme);
+
+      themeToggle.addEventListener('click', function () {
+        const current = htmlEl.getAttribute('data-theme');
+        const next = current === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+        localStorage.setItem('mek-theme', next);
+      });
+
+      const menuToggle = document.getElementById('menuToggle');
+      const mobileMenu = document.getElementById('mobileMenu');
+
+      menuToggle.addEventListener('click', function () {
+        mobileMenu.classList.toggle('open');
+      });
+
+      mobileMenu.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () {
+          mobileMenu.classList.remove('open');
+        });
+      });
+
+      const titles = [
+        'Bilgisayar Mühendisliği Öğrencisi',
+        'IoT ve Python Geliştirici',
+        'Donanım & Performans Meraklısı'
+      ];
+      const typingEl = document.getElementById('typingText');
+      let titleIndex = 0;
+      let charIndex = 0;
+      let isDeleting = false;
+
+      function typeLoop() {
+        const currentText = titles[titleIndex];
+        if (!isDeleting) {
+          typingEl.textContent = currentText.substring(0, charIndex + 1);
+          charIndex++;
+          if (charIndex === currentText.length) {
+            isDeleting = true;
+            setTimeout(typeLoop, 1800);
+            return;
+          }
+          setTimeout(typeLoop, 65);
+        } else {
+          typingEl.textContent = currentText.substring(0, charIndex - 1);
+          charIndex--;
+          if (charIndex === 0) {
+            isDeleting = false;
+            titleIndex = (titleIndex + 1) % titles.length;
+            setTimeout(typeLoop, 400);
+            return;
+          }
+          setTimeout(typeLoop, 35);
+        }
+      }
+      typeLoop();
+
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const projectCards = document.querySelectorAll('.project-card');
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          filterBtns.forEach(function (b) {
+            b.classList.remove('active');
+          });
+          btn.classList.add('active');
+          const filter = btn.getAttribute('data-filter');
+
+          projectCards.forEach(function (card) {
+            const category = card.getAttribute('data-category');
+            if (filter === 'all' || category === filter) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      const copyEmailBtn = document.getElementById('copyEmailBtn');
+      const emailText = document.getElementById('emailAddress').textContent.trim();
+      const toast = document.getElementById('toast');
+      let toastTimer;
+
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.remove('show');
+        }, 2500);
+      }
+
+      copyEmailBtn.addEventListener('click', function () {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = emailText;
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.focus();
+        tempInput.select();
+        try {
+          document.execCommand('copy');
+          showToast('E-posta adresi kopyalandı');
+        } catch (err) {
+          showToast('Kopyalama başarısız oldu');
+        }
+        document.body.removeChild(tempInput);
+      });
+
+      const revealElements = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(function (entries, obs) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+
+        revealElements.forEach(function (el) {
+          observer.observe(el);
+        });
+      } else {
+        revealElements.forEach(function (el) {
+          el.classList.add('visible');
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
